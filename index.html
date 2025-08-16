@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Surprise</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page {
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.5);
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      color: white;
+    }
+
+    h2 {
+      font-size: 2.5em; /* Bigger text for all pages */
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 220px;
+      text-align: center;
+      font-size: 1em;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #00b4d8;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    button:hover {
+      background: #0077b6;
+    }
+
+    /* Background colors for each page */
+    #step1 { background: #fc8eac; }   /* Flamingo */
+    #step2 { background: #e0b0ff; }   /* Mauve */
+    #step3 { background: #ffb6c1; }   /* Light Pink */
+
+    /* Final page styling */
+    .final-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;  
+      justify-content: center;
+      background: rgba(0,0,0,0.3);
+    }
+
+    .image-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    #photo {
+      border-radius: 10px;
+      max-width: 300px;
+      display: none;
+    }
+
+    .final-text {
+      margin-top: 20px;
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #4b0a0a;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- Step 1 -->
+  <div id="step1" class="page" style="display:flex;">
+    <div class="box">
+      <h2>Enter your nick name</h2>
+      <input type="password" id="password1" placeholder="Password">
+      <br>
+      <button onclick="checkPassword1()">Login</button>
+      <p id="msg1" style="color: yellow; margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step2" class="page">
+    <div class="box">
+      <h2>Enter kedi's birth year</h2>
+      <input type="password" id="password2" placeholder="Password">
+      <br>
+      <button onclick="checkPassword2()">Login</button>
+      <p id="msg2" style="color: yellow; margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="step3" class="page">
+    <div class="box final-box">
+      <h2>Surprise 🎉</h2>
+      <div class="image-container">
+        <img id="photo" src="myphoto.jpg" alt="Surprise Photo">
+      </div>
+      <p class="final-text">Who needed a therapy, when you have your best friend 💕🤛</p>
+    </div>
+  </div>
+
+  <script>
+    function checkPassword1() {
+      const pwd1 = document.getElementById("password1").value;
+      if (pwd1 === "kedi") {
+        document.getElementById("step1").style.display = "none";
+        document.getElementById("step2").style.display = "flex";
+      } else {
+        document.getElementById("msg1").textContent = "Incorrect nickname!";
+      }
+    }
+
+    function checkPassword2() {
+      const pwd2 = document.getElementById("password2").value;
+      if (pwd2 === "2005") {
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step3").style.display = "flex";
+        document.getElementById("photo").style.display = "block";
+      } else {
+        document.getElementById("msg2").textContent = "Wrong password!";
+      }
+    }
+  </script>
+</body>
+</html>
